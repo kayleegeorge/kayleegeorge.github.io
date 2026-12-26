@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 944 324" width="944" height="324" aria-labelledby="f1-title f1-desc">
+            <title id="f1-title">Figure 1: components and trust boundaries</title>
+            <desc id="f1-desc">The web page, containing the app and the SDK, sends messages over window.postMessage to Minnow's content script. The content script forwards them over a Chrome runtime port to the service worker, which holds the vault and calls the AI provider over HTTPS. A dashed line between the page and the extension marks the boundary keys never cross.</desc>
+            <style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.bg{fill:#fff}
+.zone{fill:none;stroke:#c9ced6;stroke-width:1}
+.zone.trusted{fill:#e9f0fd;fill-opacity:.5;stroke:#b9cdf3}
+.zone-label{font-size:14px;font-weight:650;fill:#111418}
+.zone-note{font-size:11.5px;fill:#646b76;font-family:Menlo,Consolas,monospace}
+.box{fill:#fff;stroke:#aab1bc;stroke-width:1}
+.box.strong{stroke:#1c5ad6;stroke-width:1.5}
+.lbl{font-size:13.5px;fill:#111418;text-anchor:middle;font-weight:550}
+.lbl.small{font-size:11px;fill:#646b76;font-weight:400}
+.mono{font-family:Menlo,Consolas,monospace;font-weight:400}
+.wire{fill:none;stroke:#5d6572;stroke-width:1.3}
+.ah{fill:#5d6572}
+.wire-label{font-size:11px;fill:#646b76;font-family:Menlo,Consolas,monospace}
+.boundary{stroke:#b4232f;stroke-width:1.3;stroke-dasharray:5 4}
+.boundary-label{font-size:11px;fill:#b4232f;font-family:Menlo,Consolas,monospace}
+.heads rect{fill:#fff;stroke:#aab1bc}
+.heads text{font-size:13px;font-weight:600;fill:#111418;text-anchor:middle}
+.life line{stroke:#d3d7de;stroke-dasharray:3 4}
+.phase{font-size:11px;font-family:Menlo,Consolas,monospace;fill:#98a0ab;letter-spacing:.06em}
+.msg path,.self path{fill:none;stroke:#4a525e;stroke-width:1.3}
+.msg.ret path{stroke-dasharray:5 3}
+.msg.key path{stroke:#b4232f;stroke-width:1.6}
+.msg text{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#111418;text-anchor:middle}
+.msg.key text{fill:#b4232f}
+.self rect{fill:#e9f0fd;stroke:#1c5ad6;stroke-width:1}
+.self text{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#111418}
+.self text.sub{fill:#646b76}
+.n{fill:#1c5ad6;font-weight:600}
+</style><rect class="bg" x="-12" y="-12" width="944" height="324" rx="8"/><defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah" /></marker>
+            </defs>
+
+            <rect rx="6" class="zone" x="10" y="30" width="230" height="250" />
+            <text class="zone-label" x="26" y="54">Web page</text>
+            <text class="zone-note" x="26" y="72">untrusted · any origin</text>
+            <rect rx="6" class="box" x="30" y="94" width="190" height="46" /><text class="lbl" x="125" y="122">App code</text>
+            <rect rx="6" class="box" x="30" y="160" width="190" height="46" /><text class="lbl mono" x="125" y="188">@minnow/sdk</text>
+            <rect rx="6" class="box" x="30" y="226" width="190" height="34" /><text class="lbl mono small" x="125" y="248">inpage.js</text>
+            <path class="wire" d="M125 140 V160 M125 206 V226" />
+
+            <line class="boundary" x1="275" y1="18" x2="275" y2="252" />
+            <text class="boundary-label" x="281" y="26">keys never cross</text>
+
+            <rect rx="6" class="zone trusted" x="310" y="30" width="400" height="250" />
+            <text class="zone-label" x="326" y="54">Minnow extension</text>
+            <text class="zone-note" x="326" y="72">separate process · trusted</text>
+            <rect rx="6" class="box" x="330" y="94" width="150" height="58" /><text class="lbl" x="405" y="118">Content script</text><text class="lbl small" x="405" y="137">isolated world</text>
+            <rect rx="6" class="box strong" x="520" y="94" width="170" height="58" /><text class="lbl" x="605" y="118">Service worker</text><text class="lbl small" x="605" y="137">policy · budget · egress</text>
+            <rect rx="6" class="box" x="520" y="186" width="80" height="74" /><text class="lbl" x="560" y="218">Vault</text><text class="lbl small" x="560" y="237">AES-GCM</text>
+            <rect rx="6" class="box" x="610" y="186" width="80" height="74" /><text class="lbl" x="650" y="218">Approval</text><text class="lbl small" x="650" y="237">window</text>
+            <rect rx="6" class="box" x="330" y="186" width="150" height="74" /><text class="lbl" x="405" y="218">Popup / options</text><text class="lbl small" x="405" y="237">your settings</text>
+
+            <path class="wire" d="M220 243 C 262 243, 290 123, 330 123" marker-end="url(#ah)" />
+            <text class="wire-label" x="275" y="272" text-anchor="middle">postMessage</text>
+            <path class="wire" d="M480 123 H520" marker-end="url(#ah)" />
+            <text class="wire-label" x="500" y="142" text-anchor="middle">port</text>
+            <path class="wire" d="M560 186 V152 M650 186 V152" />
+
+            <rect rx="6" class="zone" x="760" y="88" width="150" height="80" />
+            <text class="lbl" x="835" y="122">AI provider</text>
+            <text class="lbl small mono" x="835" y="142">fixed HTTPS host</text>
+            <path class="wire" d="M690 123 H760" marker-end="url(#ah)" />
+            <text class="wire-label" x="725" y="112" text-anchor="middle">HTTPS</text>
+          </svg>

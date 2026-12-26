@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 944 544" width="944" height="544" aria-labelledby="f2-title f2-desc">
+            <title id="f2-title">Figure 2: connecting and streaming a reply</title>
+            <desc id="f2-desc">A sequence diagram with five participants: page, content script, service worker, approval window and provider. The steps are described in the numbered list after the figure.</desc>
+            <style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.bg{fill:#fff}
+.zone{fill:none;stroke:#c9ced6;stroke-width:1}
+.zone.trusted{fill:#e9f0fd;fill-opacity:.5;stroke:#b9cdf3}
+.zone-label{font-size:14px;font-weight:650;fill:#111418}
+.zone-note{font-size:11.5px;fill:#646b76;font-family:Menlo,Consolas,monospace}
+.box{fill:#fff;stroke:#aab1bc;stroke-width:1}
+.box.strong{stroke:#1c5ad6;stroke-width:1.5}
+.lbl{font-size:13.5px;fill:#111418;text-anchor:middle;font-weight:550}
+.lbl.small{font-size:11px;fill:#646b76;font-weight:400}
+.mono{font-family:Menlo,Consolas,monospace;font-weight:400}
+.wire{fill:none;stroke:#5d6572;stroke-width:1.3}
+.ah{fill:#5d6572}
+.wire-label{font-size:11px;fill:#646b76;font-family:Menlo,Consolas,monospace}
+.boundary{stroke:#b4232f;stroke-width:1.3;stroke-dasharray:5 4}
+.boundary-label{font-size:11px;fill:#b4232f;font-family:Menlo,Consolas,monospace}
+.heads rect{fill:#fff;stroke:#aab1bc}
+.heads text{font-size:13px;font-weight:600;fill:#111418;text-anchor:middle}
+.life line{stroke:#d3d7de;stroke-dasharray:3 4}
+.phase{font-size:11px;font-family:Menlo,Consolas,monospace;fill:#98a0ab;letter-spacing:.06em}
+.msg path,.self path{fill:none;stroke:#4a525e;stroke-width:1.3}
+.msg.ret path{stroke-dasharray:5 3}
+.msg.key path{stroke:#b4232f;stroke-width:1.6}
+.msg text{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#111418;text-anchor:middle}
+.msg.key text{fill:#b4232f}
+.self rect{fill:#e9f0fd;stroke:#1c5ad6;stroke-width:1}
+.self text{font-size:12px;font-family:Menlo,Consolas,monospace;fill:#111418}
+.self text.sub{fill:#646b76}
+.n{fill:#1c5ad6;font-weight:600}
+</style><rect class="bg" x="-12" y="-12" width="944" height="544" rx="8"/><defs>
+              <marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah" /></marker>
+            </defs>
+            <g class="heads">
+              <rect x="20" y="12" width="140" height="34" /><text x="90" y="34">Page</text>
+              <rect x="200" y="12" width="140" height="34" /><text x="270" y="34">Content script</text>
+              <rect x="390" y="12" width="140" height="34" /><text x="460" y="34">Service worker</text>
+              <rect x="580" y="12" width="140" height="34" /><text x="650" y="34">Approval</text>
+              <rect x="760" y="12" width="140" height="34" /><text x="830" y="34">Provider</text>
+            </g>
+            <g class="life">
+              <line x1="90" y1="46" x2="90" y2="510" />
+              <line x1="270" y1="46" x2="270" y2="510" />
+              <line x1="460" y1="46" x2="460" y2="510" />
+              <line x1="650" y1="46" x2="650" y2="510" />
+              <line x1="830" y1="46" x2="830" y2="510" />
+            </g>
+
+            <text class="phase" x="98" y="64">connect (once per site)</text>
+            <g class="msg"><path d="M90 92 H270" marker-end="url(#sa)" /><text x="180" y="86"><tspan class="n">1</tspan> CONNECT</text></g>
+            <g class="msg"><path d="M270 120 H460" marker-end="url(#sa)" /><text x="365" y="114"><tspan class="n">2</tspan> + sender.origin</text></g>
+            <g class="msg"><path d="M460 148 H650" marker-end="url(#sa)" /><text x="555" y="142"><tspan class="n">3</tspan> open window</text></g>
+            <g class="msg"><path d="M650 176 H460" marker-end="url(#sa)" /><text x="555" y="170"><tspan class="n">4</tspan> key · model · limits</text></g>
+            <g class="msg ret"><path d="M460 204 H90" marker-end="url(#sa)" /><text x="275" y="198"><tspan class="n">5</tspan> RESPONSE allowance</text></g>
+
+            <text class="phase" x="98" y="234">each request</text>
+            <g class="msg"><path d="M90 262 H460" marker-end="url(#sa)" /><text x="275" y="256"><tspan class="n">6</tspan> CHAT_STREAM { messages }</text></g>
+            <g class="self"><rect x="452" y="276" width="16" height="70" /><path d="M468 288 H500 V334 H472" marker-end="url(#sa)" /><text x="508" y="300"><tspan class="n">7</tspan> caller · approval · limits</text><text x="508" y="318" class="sub">reserve worst-case cost</text><text x="508" y="336" class="sub">decrypt key</text></g>
+            <g class="msg key"><path d="M460 372 H830" marker-end="url(#sa)" /><text x="645" y="366"><tspan class="n">8</tspan> POST + API key</text></g>
+            <g class="msg ret"><path d="M830 400 H460" marker-end="url(#sa)" /><text x="645" y="394"><tspan class="n">9</tspan> streamed tokens</text></g>
+            <g class="msg ret"><path d="M460 428 H90" marker-end="url(#sa)" /><text x="275" y="422"><tspan class="n">10</tspan> STREAM_CHUNK text_delta …</text></g>
+            <g class="msg ret"><path d="M460 470 H90" marker-end="url(#sa)" /><text x="275" y="464"><tspan class="n">11</tspan> finish { usage }</text></g>
+            <g class="self"><rect x="452" y="444" width="16" height="16" /><text x="508" y="456" class="sub">settle actual cost</text></g>
+          </svg>
