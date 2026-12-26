@@ -115,24 +115,6 @@ pre code {
   padding: 0;
 }
 
-/* Tables */
-table {
-  border-collapse: collapse;
-  margin: 14px 0;
-  font-size: 13.5px;
-}
-
-th, td {
-  text-align: left;
-  vertical-align: top;
-  padding: 6px 16px 6px 0;
-  border-bottom: 1px solid #e2e2dc;
-}
-
-th {
-  border-bottom: 1px solid #333;
-}
-
 /* Inline code styling */
 code {
   background-color: #f0f0eb;
