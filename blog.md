@@ -12,6 +12,8 @@ Shorter musings & explorations. _Posts with technical projects denoted with (*)_
 
 --
 
+[Minnow: a tiny AI wallet](/blog/minnow-wallet)* | _Dec 2026_
+
 [Generative worlds](/blog/generative-worlds)* | _Oct 2025_
 
 [Crypto for the uninitiated](/blog/crypto-uninitiated) | _Sept 2025_
